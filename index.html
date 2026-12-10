@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة نتائج الاستبيان – فريق فلسطين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0E4D5C;--deep2:#0b3b47;--teal:#2A9D8F;--mint:#7FC8BE;--amber:#E9A23B;--cream:#FDF3E1;--light:#EAF4F3;--ink:#1F2A33;--grey:#5F6F76}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+.top{background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;padding:22px 24px 26px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--amber)}
+.top .c{position:absolute;border-radius:50%;background:rgba(127,200,190,.13);width:170px;height:170px;left:-50px;top:-70px}
+.in{max-width:1100px;margin:0 auto;position:relative}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tag{font-size:13px;color:#CFE8E5;font-weight:600}
+h1{font-size:28px;font-weight:900}
+h1 span{color:var(--amber)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:700 14px 'Cairo';background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.24)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mint)}
+.live i{width:9px;height:9px;border-radius:50%;background:#4cd137;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 50px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.st{background:#fff;border-radius:18px;padding:18px;border-top:6px solid var(--teal);box-shadow:0 4px 14px rgba(14,77,92,.08)}
+.st:nth-child(2){border-top-color:var(--amber)}
+.st .v{font-size:40px;font-weight:900;color:var(--deep);line-height:1.1}
+.st .l{font-size:14px;font-weight:700;color:var(--grey);margin-top:4px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:22px}
+.ch{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(14,77,92,.08)}
+.ch h3{font-size:16px;font-weight:800;color:var(--deep);margin-bottom:12px}
+.bar{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;font-weight:700}
+.bar .t{height:14px;background:var(--light);border-radius:8px;overflow:hidden}
+.bar .f{height:100%;background:linear-gradient(90deg,var(--teal),var(--mint));border-radius:8px;width:0;transition:width .6s}
+.bar .n{color:var(--grey);text-align:end}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec h2{font-size:22px;font-weight:900;color:var(--deep)}
+.sec input{font:600 15px 'Cairo';border:2px solid var(--mint);border-radius:12px;padding:9px 14px;min-width:220px;outline:0;background:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.r{background:#fff;border-radius:18px;padding:16px 18px;border-right:6px solid var(--teal);box-shadow:0 4px 14px rgba(14,77,92,.08);animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.r .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.r .nm{font-size:18px;font-weight:900;color:var(--deep)}
+.r .sc{background:var(--amber);color:#fff;font-weight:900;border-radius:20px;padding:2px 12px;font-size:15px;white-space:nowrap}
+.r .tm{font-size:12px;color:var(--grey);font-weight:600}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pill{background:var(--light);color:var(--deep);border-radius:20px;padding:3px 11px;font-size:13px;font-weight:700}
+.r .lb{font-size:12px;font-weight:800;color:var(--teal);margin-top:8px}
+.r p{font-size:15px;font-weight:600;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.empty{text-align:center;color:var(--grey);font-weight:700;padding:40px;background:#fff;border-radius:18px}
+.gate{max-width:380px;margin:12vh auto;background:#fff;border-radius:22px;padding:32px 26px;text-align:center;border-top:8px solid var(--amber);box-shadow:0 8px 28px rgba(14,77,92,.15)}
+.gate h2{font-size:24px;font-weight:900;color:var(--deep)}
+.gate p{color:var(--grey);font-weight:600;margin:6px 0 18px}
+.gate input{width:100%;text-align:center;font:700 18px 'Cairo';letter-spacing:2px;border:2px solid var(--mint);border-radius:12px;padding:12px;outline:0;direction:ltr}
+.gate button{width:100%;margin-top:12px;font:900 17px 'Cairo';color:#fff;background:linear-gradient(135deg,var(--deep),var(--teal));border:0;border-radius:12px;padding:13px;cursor:pointer}
+.gate .e{color:#c0392b;font-weight:700;font-size:14px;margin-top:10px;min-height:20px}
+@media print{.tools,.sec input{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="gate" class="gate">
+  <h2>لوحة الفريق</h2>
+  <p>أدخلوا رمز الدخول لعرض نتائج الاستبيان</p>
+  <input id="pin" type="password" placeholder="••••••" autocomplete="off">
+  <button id="enter" type="button">دخول</button>
+  <div class="e" id="ge"></div>
+</div>
+
+<div id="app" style="display:none">
+  <header class="top"><div class="c"></div>
+    <div class="in">
+      <div class="row">
+        <div>
+          <div class="tag">مسابقة البحث العلمي والاكتشاف · فريق فلسطين</div>
+          <h1>نتائج <span>استبيان الجمهور</span></h1>
+        </div>
+        <div class="tools">
+          <span class="live"><i></i>تحديث مباشر</span>
+          <button class="btn" id="csv" type="button">تصدير CSV</button>
+          <button class="btn" id="out" type="button">خروج</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="stats">
+      <div class="st"><div class="v" id="sN">0</div><div class="l">عدد المشاركين</div></div>
+      <div class="st"><div class="v" id="sR">–</div><div class="l">متوسط تقييم العرض من 5</div></div>
+      <div class="st"><div class="v" id="sA">–</div><div class="l">يستخدمون الذكاء الاصطناعي</div></div>
+      <div class="st"><div class="v" id="sW">–</div><div class="l">سيستخدمونه مستقبلًا</div></div>
+    </div>
+    <div class="charts">
+      <div class="ch"><h3>تقييم العرض</h3><div id="cR"></div></div>
+      <div class="ch"><h3>هل يستخدمون الذكاء الاصطناعي حاليًا؟</h3><div id="cA"></div></div>
+      <div class="ch"><h3>هل سيستخدمونه بعد اليوم؟</h3><div id="cW"></div></div>
+    </div>
+    <div class="sec"><h2>إجابات الجمهور</h2><input id="q" type="text" placeholder="بحث بالاسم أو النص…"></div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<script>
+var SB_URL='https://iudwendunrvjuvmyhkrr.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1ZHdlbmR1bnJ2anV2bXloa3JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNjU1ODgsImV4cCI6MjEwNzg0MTU4OH0.tGb4sTikQv4Y9ohH8ApQfFEupk6rINMn689S7sMzzGM';
+var UA={always:'نعم دائمًا',sometimes:'أحيانًا',no:'لا'};
+var WU={yes:'نعم',maybe:'ربما',no:'لا'};
+var PIN=null,DATA=[],timer=null;
+function $(id){return document.getElementById(id)}
+function load(pin){
+  return fetch(SB_URL+'/rest/v1/rpc/get_survey_results',{
+    method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_pin:pin})
+  }).then(function(r){if(!r.ok)throw new Error('bad');return r.json()});
+}
+function enter(pin){
+  $('ge').textContent='';
+  load(pin).then(function(d){
+    PIN=pin;DATA=d;
+    try{sessionStorage.setItem('sp',pin)}catch(e){}
+    $('gate').style.display='none';$('app').style.display='block';
+    render();
+    clearInterval(timer);
+    timer=setInterval(function(){load(PIN).then(function(x){DATA=x;render()}).catch(function(){})},8000);
+  }).catch(function(){$('ge').textContent='الرمز غير صحيح أو تعذّر الاتصال'});
+}
+$('enter').onclick=function(){enter($('pin').value.trim())};
+$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')enter(this.value.trim())});
+$('out').onclick=function(){try{sessionStorage.removeItem('sp')}catch(e){}location.reload()};
+$('q').addEventListener('input',render);
+(function(){var p=null;try{p=sessionStorage.getItem('sp')}catch(e){}if(p)enter(p)})();
+
+function bars(el,rows,total){
+  el.textContent='';
+  rows.forEach(function(r){
+    var b=document.createElement('div');b.className='bar';
+    var l=document.createElement('span');l.textContent=r[0];
+    var t=document.createElement('div');t.className='t';
+    var f=document.createElement('div');f.className='f';t.appendChild(f);
+    var n=document.createElement('span');n.className='n';n.textContent=r[1];
+    b.appendChild(l);b.appendChild(t);b.appendChild(n);el.appendChild(b);
+    setTimeout(function(){f.style.width=(total?r[1]/total*100:0)+'%'},30);
+  });
+}
+function pct(n,t){return t?Math.round(n/t*100)+'%':'–'}
+function render(){
+  var N=DATA.length;
+  $('sN').textContent=N;
+  var sum=0,ua=0,wu=0;
+  var rc=[0,0,0,0,0,0],uc={always:0,sometimes:0,no:0},wc={yes:0,maybe:0,no:0};
+  DATA.forEach(function(r){sum+=r.rating;rc[r.rating]++;uc[r.uses_ai]++;wc[r.will_use]++});
+  $('sR').textContent=N?(sum/N).toFixed(1):'–';
+  $('sA').textContent=pct(uc.always+uc.sometimes,N);
+  $('sW').textContent=pct(wc.yes,N);
+  bars($('cR'),[5,4,3,2,1].map(function(i){return[i+' / 5',rc[i]]}),N);
+  bars($('cA'),[['نعم دائمًا',uc.always],['أحيانًا',uc.sometimes],['لا',uc.no]],N);
+  bars($('cW'),[['نعم',wc.yes],['ربما',wc.maybe],['لا',wc.no]],N);
+  var q=$('q').value.trim().toLowerCase();
+  var list=$('list');list.textContent='';
+  var rows=DATA.filter(function(r){return !q||((r.name||'')+' '+(r.gained||'')+' '+(r.notes||'')).toLowerCase().indexOf(q)>-1});
+  if(!rows.length){var e=document.createElement('div');e.className='empty';e.style.gridColumn='1/-1';e.textContent=N?'لا نتائج مطابقة':'بانتظار أول إجابة…';list.appendChild(e);return}
+  rows.forEach(function(r){
+    var c=document.createElement('div');c.className='r';
+    var h=document.createElement('div');h.className='h';
+    var nm=document.createElement('span');nm.className='nm';nm.textContent=r.name||'زائر مجهول';
+    var sc=document.createElement('span');sc.className='sc';sc.textContent=r.rating+' / 5';
+    h.appendChild(nm);h.appendChild(sc);c.appendChild(h);
+    var tm=document.createElement('div');tm.className='tm';
+    tm.textContent=new Date(r.created_at).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'});
+    c.appendChild(tm);
+    var pl=document.createElement('div');pl.className='pills';
+    var p1=document.createElement('span');p1.className='pill';p1.textContent='يستخدم الذكاء الاصطناعي: '+UA[r.uses_ai];
+    var p2=document.createElement('span');p2.className='pill';p2.textContent='سيستخدمه: '+WU[r.will_use];
+    pl.appendChild(p1);pl.appendChild(p2);c.appendChild(pl);
+    if(r.gained){var a=document.createElement('div');a.className='lb';a.textContent='ماذا استفاد؟';var p=document.createElement('p');p.textContent=r.gained;c.appendChild(a);c.appendChild(p)}
+    if(r.notes){var a2=document.createElement('div');a2.className='lb';a2.textContent='ملاحظة';var p3=document.createElement('p');p3.textContent=r.notes;c.appendChild(a2);c.appendChild(p3)}
+    list.appendChild(c);
+  });
+}
+$('csv').onclick=function(){
+  function esc(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+  var rows=[['الوقت','الاسم','التقييم','الاستفادة','يستخدم الذكاء الاصطناعي','سيستخدمه','ملاحظات']];
+  DATA.forEach(function(r){rows.push([r.created_at,r.name,r.rating,r.gained,UA[r.uses_ai],WU[r.will_use],r.notes])});
+  var csv='\ufeff'+rows.map(function(r){return r.map(esc).join(',')}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='survey-results.csv';document.body.appendChild(a);a.click();a.remove();
+};
+</script>
+</body>
+</html>
